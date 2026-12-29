@@ -1,0 +1,19 @@
+{
+  "name": "ambev-qa-automation",
+  "version": "1.0.0",
+  "description": "Desafio de Automação com Cypress",
+  "main": "index.js",
+  "author": "Moisés Inácio",
+  "license": "MIT",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "ajv": "^8.21.0",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  }
+}

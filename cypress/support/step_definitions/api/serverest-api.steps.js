@@ -29,43 +29,28 @@ Before(() => {
 });
 
 
-
 After(() => {
 
     if (ctx.createdProducts.length && ctx.token) {
-
         ctx.createdProducts.forEach((id) => {
-
             produtosApi.excluir(id, ctx.token);
-
         });
-
     }
-
 
 
     if (ctx.createdUsers.length) {
-
         ctx.createdUsers.reverse().forEach((id) => {
-
             usuariosApi.excluir(id);
-
         });
-
     }
-
 });
-
 
 
 Given('que o ambiente da API ServeRest está disponível', () => {
 
     usuariosApi.listar().then((res) => {
-
         expect(res.status).to.eq(200);
-
     });
-
 });
 
 
@@ -73,15 +58,10 @@ Given('que o ambiente da API ServeRest está disponível', () => {
 Given('que existe um usuário previamente cadastrado', () => {
 
     ctx.usuario = usuarioFactory();
-
     usuariosApi.cadastrar(ctx.usuario).then((res) => {
-
         expect(res.status).to.eq(201);
-
         ctx.createdUsers.push(res.body._id);
-
     });
-
 });
 
 
@@ -91,31 +71,21 @@ Given('que existe um usuário administrador autenticado', () => {
     ctx.usuarioAdmin = usuarioFactory({ administrador: 'true' });
 
 
-
     usuariosApi.cadastrar(ctx.usuarioAdmin).then((res) => {
-
         expect(res.status).to.eq(201);
-
         ctx.createdUsers.push(res.body._id);
-
     });
 
 
 
     loginApi.autenticar({
-
         email: ctx.usuarioAdmin.email,
-
         password: ctx.usuarioAdmin.password,
 
     }).then((res) => {
-
         expect(res.status).to.eq(200);
-
         ctx.token = res.body.authorization;
-
     });
-
 });
 
 
@@ -123,17 +93,11 @@ Given('que existe um usuário administrador autenticado', () => {
 Given('que exista ao menos um produto cadastrado', () => {
 
     ctx.produto = produtoFactory();
-
     produtosApi.cadastrar(ctx.produto, ctx.token).then((res) => {
-
         expect(res.status).to.eq(201);
-
         ctx.produtoId = res.body._id;
-
         ctx.createdProducts.push(ctx.produtoId);
-
     });
-
 });
 
 
@@ -143,31 +107,20 @@ Given('que existe um usuário cliente autenticado', () => {
     ctx.usuario = usuarioFactory({ administrador: 'false' });
 
 
-
     usuariosApi.cadastrar(ctx.usuario).then((res) => {
-
         expect(res.status).to.eq(201);
-
         ctx.createdUsers.push(res.body._id);
-
     });
-
 
 
     loginApi.autenticar({
-
         email: ctx.usuario.email,
-
         password: ctx.usuario.password,
 
     }).then((res) => {
-
         expect(res.status).to.eq(200);
-
         ctx.token = res.body.authorization;
-
     });
-
 });
 
 
@@ -175,8 +128,6 @@ Given('que existe um usuário cliente autenticado', () => {
 Given('que exista ao menos um produto cadastrado para carrinho', () => {
 
     if (!ctx.token) throw new Error('Token não encontrado para criação de produto no contexto');
-
-
 
     ctx.produto = produtoFactory();
 
@@ -189,11 +140,8 @@ Given('que exista ao menos um produto cadastrado para carrinho', () => {
         }
 
         ctx.produtoId = res.body._id;
-
         ctx.createdProducts.push(ctx.produtoId);
-
     });
-
 });
 
 
@@ -249,7 +197,6 @@ When('eu tentar cadastrar outro usuário com o mesmo e-mail', () => {
     duplicado.email = ctx.usuario.email;
 
 
-
     usuariosApi.cadastrar(duplicado).then((res) => {
 
         ctx.response = res;
@@ -265,7 +212,6 @@ When('eu realizar login com credenciais válidas', () => {
     loginApi.autenticar({
 
         email: ctx.usuario.email,
-
         password: ctx.usuario.password,
 
     }).then((res) => {
@@ -283,7 +229,6 @@ When('eu realizar login com senha inválida', () => {
     loginApi.autenticar({
 
         email: ctx.usuario.email,
-
         password: 'SenhaInvalida@123',
 
     }).then((res) => {

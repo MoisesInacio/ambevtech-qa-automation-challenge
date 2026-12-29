@@ -14,4 +14,5 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
-import './api/client'
+import './api/client';
+import '@shelex/cypress-allure-plugin';

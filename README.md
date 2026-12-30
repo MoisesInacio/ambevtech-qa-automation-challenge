@@ -46,11 +46,10 @@ package.json                     # Dependências e comandos do projeto
 ### Clonar o projeto
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/MoisesInacio/ambevtech-qa-automation-challenge.git
 cd ambev-qa-automation
 ```
 
-Substitua `URL_DO_REPOSITORIO` pela URL do repositório.
 
 ### Instalar dependências
 

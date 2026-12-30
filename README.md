@@ -2,7 +2,9 @@
 
 ## Objetivo do Projeto
 
-Automatizar cenários da API e da interface web do ServeRest usando Cypress e Gherkin, validando fluxos principais, respostas HTTP e mensagens apresentadas pela aplicação.
+Este projeto reúne uma suíte de testes automatizados, desenvolvida em JavaScript com Cypress, para validar os principais fluxos da aplicação ServeRest, tanto na API (backend) quanto na interface web (frontend).
+
+Os testes buscam aumentar a qualidade e a confiabilidade do sistema ao verificar jornadas essenciais, como cadastro e autenticação de usuários, além do gerenciamento de produtos e carrinhos.
 
 ## Estrutura do Projeto
 
@@ -117,3 +119,6 @@ Interface ServeRest: <https://front.serverest.dev>
 ## Autor
 
 Moisés Inácio
+QA Engineer -- Automação de Testes
+
+Projeto criado para prática de automação e demonstração de habilidades técnicas.

@@ -1,3 +1,5 @@
+const API_BASE_URL = 'https://serverest.dev';
+
 Cypress.Commands.add('apiRequest', (options) => {
   const defaultOptions = {
     failOnStatusCode: false,
@@ -7,6 +9,9 @@ Cypress.Commands.add('apiRequest', (options) => {
     },
   };
 
-  return cy.request({ ...defaultOptions, ...options });
-
+  return cy.request({
+    ...defaultOptions,
+    ...options,
+    url: new URL(options.url, API_BASE_URL).toString(),
+  });
 });

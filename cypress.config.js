@@ -11,7 +11,7 @@ const allureWriter = require('@shelex/cypress-allure-plugin/writer');
 module.exports = defineConfig({
 
   e2e: {
-    baseUrl: 'https://serverest.dev',
+    baseUrl: 'https://front.serverest.dev',
     specPattern: 'cypress/e2e/**/*.feature',
     supportFile: 'cypress/support/e2e.js',
 

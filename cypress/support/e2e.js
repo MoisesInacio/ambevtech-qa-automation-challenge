@@ -16,3 +16,5 @@
 // Import commands.js using ES2015 syntax:
 import './api/client';
 import '@shelex/cypress-allure-plugin';
+import './commands';
+import '@badeball/cypress-cucumber-preprocessor';

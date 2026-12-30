@@ -18,9 +18,14 @@
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run",
+    "cy:run:api": "cypress run --spec \"cypress/e2e/serverest-api.feature\"",
+    "cy:open:api": "cypress open --e2e --config specPattern=cypress/e2e/serverest-api.feature",
+    "cy:run:web": "cypress run --spec \"cypress/e2e/serverest-front.e2e.feature\"",
+    "cy:open:web": "cypress open --e2e --config specPattern=cypress/e2e/serverest-front.e2e.feature",
     "allure:clean": "rimraf allure-results allure-report",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
-    "test:api:allure": "yarn cy:run && yarn allure:generate"
+    "test:api:allure": "yarn cy:run:api && yarn allure:generate",
+    "test:web:allure": "yarn cy:run:web && yarn allure:generate"
   }
 }
